@@ -1,19 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Krushna Bagul — Computer Engineering Student & Developer</title>
-  <meta name="description" content="Personal portfolio of Krushna Bagul, Computer Engineering Student and Software Developer. Building practical digital experiences through code, design, and problem solving.">
-  
-  <!-- Modern Clean Typography -->
+  <meta name="description"
+    content="Personal portfolio of Krushna Bagul, Computer Engineering Student and Software Developer. Building practical digital experiences through code, design, and problem solving.">
+
+  <!-- Modern Clean Typography (Space Grotesk + Inter + JetBrains Mono) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
   <!-- Portfolio Styling -->
-  <link rel="stylesheet" href="css/style.css?v=20261205_4">
+  <link rel="stylesheet" href="css/style.css?v=20261205_17">
 </head>
+
 <body class="intro-active">
 
   <!-- Fullscreen Startup Video Intro -->
@@ -52,17 +57,20 @@
         <span></span>
       </button>
 
-      <nav>
+      <nav aria-label="Primary navigation">
         <ul class="nav-menu">
           <li><a href="#about" class="nav-link">About</a></li>
           <li><a href="#skills" class="nav-link">Skills</a></li>
           <li><a href="#projects" class="nav-link">Projects</a></li>
           <li><a href="#experience" class="nav-link">Experience</a></li>
+          <li><a href="#achievements" class="nav-link">Achievements</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
+          <li class="nav-indicator-item" aria-hidden="true"><span class="nav-active-indicator"></span></li>
         </ul>
       </nav>
     </div>
   </header>
+  <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
 
   <main>
     <!-- HERO SECTION -->
@@ -72,7 +80,7 @@
 
       <div class="container hero-container">
         <div class="hero-grid">
-          
+
           <!-- Left: Hero Role & Content (Revealed after particle KRUSHNA settles) -->
           <div class="hero-content">
             <!-- Settled Particle KRUSHNA Anchor Slot (Lowers position right above badge) -->
@@ -99,231 +107,120 @@
 
         </div>
       </div>
+
+      <a href="#about" class="hero-scroll-cue" id="hero-scroll-cue" aria-label="Scroll to About Me">
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+        <span class="scroll-cue-text">Scroll</span>
+      </a>
+
+      <!-- Layered Sculptural Mountain-Horizon Transition (Hero Dusk -> About Ivory) -->
+      <div class="hero-about-transition" id="hero-about-transition" aria-hidden="true">
+        <div class="transition-dawn-bloom"></div>
+        <svg class="transition-ridge-svg" viewBox="0 0 1440 180" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="horizonStrokeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#34D399" stop-opacity="0.1" />
+              <stop offset="30%" stop-color="#60A5FA" stop-opacity="0.85" />
+              <stop offset="55%" stop-color="#155EEF" stop-opacity="1" />
+              <stop offset="80%" stop-color="#34D399" stop-opacity="0.85" />
+              <stop offset="100%" stop-color="#60A5FA" stop-opacity="0.1" />
+            </linearGradient>
+          </defs>
+          <!-- Far Atmospheric Ridge -->
+          <path class="ridge-layer-back" d="M0,180 L0,96 Q180,38 380,82 T760,52 Q980,22 1180,68 T1440,56 L1440,180 Z" />
+          <!-- Mid Translucent Ridge -->
+          <path class="ridge-layer-mid" d="M0,180 L0,118 Q220,66 470,104 T920,76 Q1160,54 1440,94 L1440,180 Z" />
+          <!-- Warm Ivory Crest Joining Seamlessly Into #about -->
+          <path class="ridge-layer-ivory" d="M0,180 L0,136 C190,136 285,88 470,106 C640,122 760,64 950,92 C1130,118 1280,82 1440,104 L1440,180 Z" />
+          <!-- Glowing Electric-Blue Horizon Contour Trace -->
+          <path class="ridge-crest-stroke" pathLength="1" d="M0,136 C190,136 285,88 470,106 C640,122 760,64 950,92 C1130,118 1280,82 1440,104" />
+        </svg>
+      </div>
     </section>
 
-    <!-- ABOUT SECTION -->
-    <section id="about">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-index">01 — IDENTITY</div>
-          <h2 class="section-title">ABOUT</h2>
-        </div>
+    <!-- ABOUT ME SECTION (Editorial Minimalist Identity) -->
+    <section id="about" class="about-editorial" aria-labelledby="about-heading">
+      <div class="about-theme-bridge" aria-hidden="true"></div>
+      <div class="container about-container">
+        <div class="about-editorial-grid">
 
-        <div class="about-grid">
-          <div class="about-main">
-            <p class="about-statement">
-              I build web experiences and practical software projects with a focus on clean interfaces, useful interactions and strong visual presentation.
+          <!-- Left Column: Label, Line-Revealed Heading, Story & CTA -->
+          <div class="about-left-col">
+            <div class="about-kicker">
+              <span class="about-kicker-num">01 / ABOUT ME</span>
+              <span class="about-kicker-concept">The person behind the code.</span>
+            </div>
+
+            <h2 id="about-heading" class="about-display-heading">
+              <span class="reveal-line"><span class="reveal-line-inner">Curious mind.</span></span>
+              <span class="reveal-line"><span class="reveal-line-inner">Builder&#39;s mindset.</span></span>
+              <span class="reveal-line"><span class="reveal-line-inner accent-blue">Always evolving.</span></span>
+            </h2>
+
+            <p class="about-lead">
+              Hi, I&#39;m <strong>Krushna Bagul</strong>, a Computer Engineering student at <strong>PCCOE,
+                Nigdi</strong>. I enjoy building practical digital solutions, solving challenging problems and exploring
+              emerging technologies.
             </p>
-            <p class="about-bio">
-              As a Computer Engineering student, I enjoy bridging frontend engineering with structured logic. Whether developing complete academic systems, spatial data tools, or dynamic web applications, I prioritize maintainable architectures, clean typography, and intuitive user experiences.
+
+            <p class="about-secondary">
+              My interests span software development, Data Structures and Algorithms, AI and Machine Learning, and
+              crafting useful real-world applications where clean engineering meets thoughtful design.
             </p>
 
-            <div class="about-tags">
-              <span class="tag tag-accent">Frontend Development</span>
-              <span class="tag">JavaScript</span>
-              <span class="tag">HTML / CSS</span>
-              <span class="tag">C / C++</span>
-              <span class="tag">Python</span>
-              <span class="tag">Git &amp; GitHub</span>
-              <span class="tag">UI / UX</span>
-              <span class="tag">Problem Solving</span>
-            </div>
-          </div>
-
-          <div class="about-pillars">
-            <div class="pillar-card">
-              <div class="pillar-label">Focus // 01</div>
-              <div class="pillar-title">Web &amp; Frontend Engineering</div>
-              <p class="pillar-desc">Designing modern, responsive interfaces with modular code, smooth micro-interactions, and accessible layouts.</p>
-            </div>
-            <div class="pillar-card">
-              <div class="pillar-label">Focus // 02</div>
-              <div class="pillar-title">Practical Software Solutions</div>
-              <p class="pillar-desc">Developing real-world workflows that turn administrative or analytical requirements into intuitive digital tools.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SKILLS SECTION -->
-    <section id="skills">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-index">02 — TECHNICAL FOUNDATION</div>
-          <h2 class="section-title">SKILLS</h2>
-        </div>
-
-        <div class="skills-grid">
-          <!-- Category 1: Frontend -->
-          <div class="skill-category">
-            <div class="category-name">Frontend</div>
-            <ul class="skill-list">
-              <li class="skill-item">HTML5 &amp; Semantic Web</li>
-              <li class="skill-item">CSS3 &amp; Modern Layouts</li>
-              <li class="skill-item">JavaScript (ES6+)</li>
-              <li class="skill-item">DOM Manipulation</li>
-              <li class="skill-item">Responsive Design</li>
-            </ul>
-          </div>
-
-          <!-- Category 2: Programming -->
-          <div class="skill-category">
-            <div class="category-name">Programming</div>
-            <ul class="skill-list">
-              <li class="skill-item">C</li>
-              <li class="skill-item">C++</li>
-              <li class="skill-item">Python</li>
-              <li class="skill-item">Object-Oriented Logic</li>
-            </ul>
-          </div>
-
-          <!-- Category 3: Tools -->
-          <div class="skill-category">
-            <div class="category-name">Tools</div>
-            <ul class="skill-list">
-              <li class="skill-item">Git Version Control</li>
-              <li class="skill-item">GitHub</li>
-              <li class="skill-item">VS Code</li>
-              <li class="skill-item">Browser DevTools</li>
-            </ul>
-          </div>
-
-          <!-- Category 4: Concepts -->
-          <div class="skill-category">
-            <div class="category-name">Concepts</div>
-            <ul class="skill-list">
-              <li class="skill-item">Problem Solving</li>
-              <li class="skill-item">Basic DSA</li>
-              <li class="skill-item">UI / UX Principles</li>
-              <li class="skill-item">Clean Code Practices</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SELECTED WORK / PROJECTS SECTION -->
-    <section id="projects">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-index">03 — PROJECTS</div>
-          <h2 class="section-title">SELECTED WORK</h2>
-        </div>
-
-        <div class="projects-grid">
-          
-          <!-- Project 01: Syllabus Booklet Management System -->
-          <div class="project-card">
-            <div>
-              <div class="project-top">
-                <span class="project-num">01 // PROJECT</span>
-                <span class="project-category-badge">Academic Management</span>
-              </div>
-              <h3 class="project-title">Syllabus Booklet Management System</h3>
-              <p class="project-desc">
-                A web-based system for managing course syllabus information through teacher and administrator workflows and generating the final syllabus booklet. Includes individual subject teacher login, assigned syllabus entry/submission, admin course assignment, centralized data collection, and administrative PDF booklet compilation.
-              </p>
-              <div class="project-tech">
-                <span class="tech-pill">HTML</span>
-                <span class="tech-pill">CSS</span>
-                <span class="tech-pill">JavaScript</span>
-                <span class="tech-pill">Backend</span>
-                <span class="tech-pill">Database</span>
-                <span class="tech-pill">PDF Generation</span>
-              </div>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/krushna1-web" target="_blank" rel="noopener noreferrer" class="project-link">
-                GitHub <span>↗</span>
-              </a>
-              <a href="#contact" class="project-link">
-                Details <span>→</span>
+            <div class="about-cta-row">
+              <a href="#projects" class="btn-editorial-primary">
+                <span>Explore My Work</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
               </a>
             </div>
           </div>
 
-          <!-- Project 02: Disaster Risk Platform -->
-          <div class="project-card">
-            <div>
-              <div class="project-top">
-                <span class="project-num">02 // PROJECT</span>
-                <span class="project-category-badge">GIS &amp; Analytics</span>
-              </div>
-              <h3 class="project-title">Disaster Risk Platform</h3>
-              <p class="project-desc">
-                A GIS and machine-learning-oriented platform focused on identifying disaster risk zones and supporting safer relocation planning. Features risk mapping, GIS environmental layers, population exposure assessment, and data-driven relocation zone identification with a regional risk-management focus.
-              </p>
-              <div class="project-tech">
-                <span class="tech-pill">GIS</span>
-                <span class="tech-pill">Machine Learning</span>
-                <span class="tech-pill">Data Analysis</span>
-                <span class="tech-pill">Mapping</span>
-              </div>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/krushna1-web" target="_blank" rel="noopener noreferrer" class="project-link">
-                GitHub <span>↗</span>
-              </a>
-              <a href="#contact" class="project-link">
-                Overview <span>→</span>
-              </a>
-            </div>
-          </div>
+          <!-- Right Column: Rectangular Portrait with Decorative Geometry & 3 Highlights -->
+          <div class="about-right-col">
+            <div class="about-portrait-stage">
+              <!-- Subtle Decorative Geometry -->
+              <div class="portrait-geo-offset" aria-hidden="true"></div>
+              <div class="portrait-geo-dots" aria-hidden="true"></div>
 
-          <!-- Project 03: Velora -->
-          <div class="project-card">
-            <div>
-              <div class="project-top">
-                <span class="project-num">03 // PROJECT</span>
-                <span class="project-category-badge">EdTech Platform</span>
+              <!-- Subtle Floating Decorative Element -->
+              <div class="about-float-chip" aria-hidden="true">
+                <span class="float-chip-dot"></span>
+                <span>PCCOE // NIGDI</span>
               </div>
-              <h3 class="project-title">Velora</h3>
-              <p class="project-desc">
-                A teaching and learning platform designed to provide a more engaging digital learning experience. Built as an interactive educational tutor and digital collaborative space for students and educators.
-              </p>
-              <div class="project-tech">
-                <span class="tech-pill">Web</span>
-                <span class="tech-pill">Education</span>
-                <span class="tech-pill">AI</span>
-                <span class="tech-pill">Hackathon</span>
-              </div>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/krushna1-web" target="_blank" rel="noopener noreferrer" class="project-link">
-                GitHub <span>↗</span>
-              </a>
-              <a href="#contact" class="project-link">
-                Details <span>→</span>
-              </a>
-            </div>
-          </div>
 
-          <!-- Project 04: Tic Tac Toe -->
-          <div class="project-card">
-            <div>
-              <div class="project-top">
-                <span class="project-num">04 // PROJECT</span>
-                <span class="project-category-badge">Interactive Logic</span>
-              </div>
-              <h3 class="project-title">Tic Tac Toe</h3>
-              <p class="project-desc">
-                A JavaScript-based interactive game demonstrating DOM manipulation, modular game logic, turn management, and dynamic UI interaction with responsive states.
-              </p>
-              <div class="project-tech">
-                <span class="tech-pill">HTML</span>
-                <span class="tech-pill">CSS</span>
-                <span class="tech-pill">JavaScript</span>
-                <span class="tech-pill">DOM</span>
-              </div>
+              <!-- Rectangular Image Frame with Clip-Path Reveal -->
+              <figure class="about-portrait-frame">
+                <img src="assets/krushna-about-portrait.png" alt="Portrait of Krushna Bagul" class="about-portrait-img"
+                  loading="lazy" decoding="async">
+                <span class="frame-corner frame-corner-tl" aria-hidden="true"></span>
+                <span class="frame-corner frame-corner-br" aria-hidden="true"></span>
+              </figure>
             </div>
-            <div class="project-links">
-              <a href="https://github.com/krushna1-web" target="_blank" rel="noopener noreferrer" class="project-link">
-                GitHub <span>↗</span>
-              </a>
-              <a href="#contact" class="project-link">
-                Code <span>→</span>
-              </a>
+
+            <!-- Three Highlight Blocks (Staggered Fade-Up) -->
+            <div class="about-highlights">
+              <div class="about-highlight-card">
+                <span class="highlight-index">01</span>
+                <div class="highlight-text">
+                  <h3>Computer Engineering Student</h3>
+                  <p>PCCOE, Nigdi</p>
+                </div>
+              </div>
+              <div class="about-highlight-card">
+                <span class="highlight-index">02</span>
+                <div class="highlight-text">
+                  <h3>Hackathon Finalist</h3>
+                  <p>Rapid Prototyping &amp; Systems</p>
+                </div>
+              </div>
+              <div class="about-highlight-card">
+                <span class="highlight-index">03</span>
+                <div class="highlight-text">
+                  <h3>Developer &amp; Problem Solver</h3>
+                  <p>Software, DSA &amp; Applied AI</p>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -331,101 +228,1092 @@
       </div>
     </section>
 
-    <!-- EXPERIENCE SECTION -->
-    <section id="experience">
+    <!-- SKILLS SECTION (Editorial White — My Technical Arsenal) -->
+    <section id="skills" class="skills-editorial" aria-labelledby="skills-heading">
       <div class="container">
-        <div class="section-header">
-          <div class="section-index">04 — CAPABILITY</div>
-          <h2 class="section-title">EXPERIENCE</h2>
+        <div class="skills-editorial-header">
+          <div class="skills-header-left">
+            <div class="skills-kicker">
+              <span class="skills-kicker-num">02 / SKILLS</span>
+              <span class="skills-kicker-concept">My Technical Arsenal.</span>
+            </div>
+            <h2 id="skills-heading" class="skills-display-heading">
+              Technologies I work with.
+            </h2>
+          </div>
+          <p class="skills-intro">
+            Tools and technologies I use to turn ideas into practical solutions.
+          </p>
         </div>
 
-        <div class="experience-list">
-          
-          <!-- Item 1: Internship (Editable placeholder as requested) -->
-          <div class="experience-card">
-            <div class="exp-header">
-              <div class="exp-title-group">
-                <h3>Software Development Intern <span class="placeholder-badge">EDITABLE PLACEHOLDER</span></h3>
-                <div class="exp-company">[Company / Organization Name]</div>
-              </div>
-              <div class="exp-date">[Duration — e.g. June 2026 – August 2026]</div>
+        <div class="skills-asymmetric-grid">
+
+          <!-- Category 1: Programming -->
+          <div class="skills-group skills-span-6">
+            <div class="skills-cat-header">
+              <span class="skills-cat-index">01</span>
+              <h3 class="skills-cat-title">Programming</h3>
             </div>
-            <ul class="exp-bullets">
-              <li>Engineered clean, responsive user interfaces and modular frontend components using modern web standards.</li>
-              <li>Collaborated with technical team members on code reviews, debugging, and cross-browser performance tuning.</li>
-              <li>Participated in feature implementation, component testing, and structured project documentation.</li>
-            </ul>
+            <div class="skills-cards-grid cols-2">
+              <article class="tech-card" style="--card-idx: 0;">
+                <div class="tech-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2.5 20.5 7.2v9.6L12 21.5 3.5 16.8V7.2L12 2.5Z" stroke="currentColor"
+                      stroke-width="1.7" />
+                    <path d="M15.2 9.4a4.2 4.2 0 1 0 0 5.2" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div class="tech-meta">
+                  <h4 class="tech-name">C</h4>
+                  <p class="tech-desc">Procedural foundations, memory &amp; low-level logic.</p>
+                </div>
+              </article>
+
+              <article class="tech-card" style="--card-idx: 1;">
+                <div class="tech-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2.5 20.5 7.2v9.6L12 21.5 3.5 16.8V7.2L12 2.5Z" stroke="currentColor"
+                      stroke-width="1.7" />
+                    <path d="M11.8 9.6a3.4 3.4 0 1 0 0 4.8M14.5 12h3M16 10.5v3" stroke="currentColor" stroke-width="1.7"
+                      stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div class="tech-meta">
+                  <h4 class="tech-name">C++</h4>
+                  <p class="tech-desc">Object-oriented systems &amp; algorithmic problem solving.</p>
+                </div>
+              </article>
+
+              <article class="tech-card" style="--card-idx: 2;">
+                <div class="tech-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M12 3c-3.2 0-3 1.4-3 3v2h6v1H7.5C5 9 4 10.4 4 12.8s1 3.7 3.2 3.7H9v-2c0-1.7 1.3-3 3-3h4c1.4 0 2.5-1.1 2.5-2.5V6c0-1.8-1.3-3-3.5-3H12Z"
+                      stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                    <path
+                      d="M12 21c3.2 0 3-1.4 3-3v-2H9v-1h7.5c2.5 0 3.5-1.4 3.5-3.8s-1-3.7-3.2-3.7H15v2c0 1.7-1.3 3-3 3H8c-1.4 0-2.5 1.1-2.5 2.5V18c0 1.8 1.3 3 3.5 3H12Z"
+                      stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div class="tech-meta">
+                  <h4 class="tech-name">Python</h4>
+                  <p class="tech-desc">Scripting, data workflows &amp; ML experimentation.</p>
+                </div>
+              </article>
+
+              <article class="tech-card" style="--card-idx: 3;">
+                <div class="tech-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <rect x="3.5" y="3.5" width="17" height="17" rx="3" stroke="currentColor" stroke-width="1.7" />
+                    <path
+                      d="M10.5 10.5v4.3a1.7 1.7 0 0 1-3 1.1M17.2 11.4c-.3-.6-.9-.9-1.7-.9-1 0-1.7.5-1.7 1.3 0 .9.7 1.2 1.8 1.5 1.1.3 1.8.7 1.8 1.7 0 1-.8 1.6-2 1.6-1 0-1.8-.4-2.2-1.1"
+                      stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div class="tech-meta">
+                  <h4 class="tech-name">JavaScript</h4>
+                  <p class="tech-desc">Core web scripting, async logic &amp; interactivity.</p>
+                </div>
+              </article>
+            </div>
           </div>
 
-          <!-- Item 2: ACM / College Technical Activity -->
-          <div class="experience-card">
-            <div class="exp-header">
-              <div class="exp-title-group">
-                <h3>Technical Member &amp; Web Contributor</h3>
-                <div class="exp-company">ACM Student Chapter / College Technical Committee</div>
-              </div>
-              <div class="exp-date">Academic Term</div>
+          <!-- Category 2: Frontend -->
+          <div class="skills-group skills-span-6">
+            <div class="skills-cat-header">
+              <span class="skills-cat-index">02</span>
+              <h3 class="skills-cat-title">Frontend</h3>
             </div>
-            <ul class="exp-bullets">
-              <li>Contributed to event website development, frontend styling, and digital asset integration for technical fests.</li>
-              <li>Collaborated on student technical workshops, hackathon organizing committees, and coding challenges.</li>
-              <li>Maintained code repositories and supported technical presentations for collegiate events.</li>
-            </ul>
+            <div class="skills-cards-grid cols-2">
+              <article class="tech-card" style="--card-idx: 0;">
+                <div class="tech-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M4.5 3.5h15l-1.4 14.5L12 20.5l-6.1-2.5L4.5 3.5Z" stroke="currentColor" stroke-width="1.7"
+                      stroke-linejoin="round" />
+                    <path d="M8.5 8h7l-.3 2.5H9l.3 2.5h5.4l-.4 3.2-2.3.8-2.3-.8-.2-1.5" stroke="currentColor"
+                      stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div class="tech-meta">
+                  <h4 class="tech-name">HTML</h4>
+                  <p class="tech-desc">Semantic structure &amp; accessible document markup.</p>
+                </div>
+              </article>
+
+              <article class="tech-card" style="--card-idx: 1;">
+                <div class="tech-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M4.5 3.5h15l-1.4 14.5L12 20.5l-6.1-2.5L4.5 3.5Z" stroke="currentColor" stroke-width="1.7"
+                      stroke-linejoin="round" />
+                    <path d="M8.2 8h7.6l-3.4 3.5h3l-.6 4.2-2.8 1-2.8-1-.2-1.6" stroke="currentColor" stroke-width="1.6"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div class="tech-meta">
+                  <h4 class="tech-name">CSS</h4>
+                  <p class="tech-desc">Responsive grids, editorial styling &amp; motion.</p>
+                </div>
+              </article>
+
+              <article class="tech-card" style="--card-idx: 2;">
+                <div class="tech-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M8 7 3.5 12 8 17M16 7l4.5 5-4.5 5M13.5 5.5l-3 13" stroke="currentColor" stroke-width="1.7"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div class="tech-meta">
+                  <h4 class="tech-name">JavaScript</h4>
+                  <p class="tech-desc">DOM manipulation, state updates &amp; dynamic UI.</p>
+                </div>
+              </article>
+
+              <article class="tech-card" style="--card-idx: 3;">
+                <div class="tech-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="1.8" fill="currentColor" />
+                    <ellipse cx="12" cy="12" rx="9" ry="3.6" stroke="currentColor" stroke-width="1.5" />
+                    <ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)" stroke="currentColor"
+                      stroke-width="1.5" />
+                    <ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)" stroke="currentColor"
+                      stroke-width="1.5" />
+                  </svg>
+                </div>
+                <div class="tech-meta">
+                  <h4 class="tech-name">React</h4>
+                  <p class="tech-desc">Component-driven interfaces &amp; reusable views.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Category 3: Database and Backend -->
+          <div class="skills-group skills-span-5">
+            <div class="skills-cat-header">
+              <span class="skills-cat-index">03</span>
+              <h3 class="skills-cat-title">Database &amp; Backend</h3>
+            </div>
+            <div class="skills-cards-grid cols-1">
+              <article class="tech-card" style="--card-idx: 0;">
+                <div class="tech-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <ellipse cx="12" cy="6.5" rx="7" ry="2.8" stroke="currentColor" stroke-width="1.7" />
+                    <path
+                      d="M5 6.5v5c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-5M5 11.5v5.5c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-5.5"
+                      stroke="currentColor" stroke-width="1.7" />
+                  </svg>
+                </div>
+                <div class="tech-meta">
+                  <h4 class="tech-name">MySQL</h4>
+                  <p class="tech-desc">Relational schemas, structured queries &amp; data integrity.</p>
+                </div>
+              </article>
+
+              <article class="tech-card" style="--card-idx: 1;">
+                <div class="tech-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <rect x="4" y="4" width="16" height="6" rx="1.5" stroke="currentColor" stroke-width="1.7" />
+                    <rect x="4" y="14" width="16" height="6" rx="1.5" stroke="currentColor" stroke-width="1.7" />
+                    <circle cx="7.5" cy="7" r="1" fill="currentColor" />
+                    <circle cx="7.5" cy="17" r="1" fill="currentColor" />
+                    <path d="M12 10v4" stroke="currentColor" stroke-width="1.7" />
+                  </svg>
+                </div>
+                <div class="tech-meta">
+                  <h4 class="tech-name">Backend Workflows</h4>
+                  <p class="tech-desc">Auth roles, form processing &amp; PDF booklet pipelines.</p>
+                </div>
+              </article>
+
+              <article class="tech-card" style="--card-idx: 2;">
+                <div class="tech-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M6 8h12M6 12h8M6 16h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                    <rect x="3.5" y="4" width="17" height="16" rx="2.5" stroke="currentColor" stroke-width="1.7" />
+                  </svg>
+                </div>
+                <div class="tech-meta">
+                  <h4 class="tech-name">REST &amp; Data Handling</h4>
+                  <p class="tech-desc">Connecting client interfaces cleanly to stored records.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Category 4: Developer Tools -->
+          <div class="skills-group skills-span-7">
+            <div class="skills-cat-header">
+              <span class="skills-cat-index">04</span>
+              <h3 class="skills-cat-title">Developer Tools</h3>
+            </div>
+            <div class="skills-cards-grid cols-2">
+              <article class="tech-card" style="--card-idx: 0;">
+                <div class="tech-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <circle cx="7" cy="6" r="2" stroke="currentColor" stroke-width="1.7" />
+                    <circle cx="7" cy="18" r="2" stroke="currentColor" stroke-width="1.7" />
+                    <circle cx="17" cy="10" r="2" stroke="currentColor" stroke-width="1.7" />
+                    <path d="M7 8v8M9 6h4a4 4 0 0 1 4 4" stroke="currentColor" stroke-width="1.7"
+                      stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div class="tech-meta">
+                  <h4 class="tech-name">Git</h4>
+                  <p class="tech-desc">Branching, clean commit history &amp; version tracking.</p>
+                </div>
+              </article>
+
+              <article class="tech-card" style="--card-idx: 1;">
+                <div class="tech-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M12 3a9 9 0 0 0-2.85 17.54c.45.08.62-.2.62-.43v-1.5c-2.5.54-3.03-1.06-3.03-1.06-.41-1.04-1-1.32-1-1.32-.82-.56.06-.55.06-.55.9.06 1.38.93 1.38.93.8 1.38 2.11.98 2.62.75.08-.58.31-.98.57-1.2-2-.23-4.1-1-4.1-4.44 0-.98.35-1.78.93-2.4-.09-.23-.4-1.14.09-2.38 0 0 .76-.24 2.48.92a8.6 8.6 0 0 1 4.52 0c1.72-1.16 2.48-.92 2.48-.92.49 1.24.18 2.15.09 2.38.58.62.93 1.42.93 2.4 0 3.45-2.1 4.21-4.11 4.43.32.28.61.82.61 1.66v2.46c0 .24.16.52.62.43A9 9 0 0 0 12 3Z"
+                      stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div class="tech-meta">
+                  <h4 class="tech-name">GitHub</h4>
+                  <p class="tech-desc">Repository hosting, reviews &amp; team collaboration.</p>
+                </div>
+              </article>
+
+              <article class="tech-card" style="--card-idx: 2;">
+                <div class="tech-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M16.5 3.5 20.5 5.4v13.2l-4 1.9L7 12l9.5-8.5ZM7 12l-3.5 2.7v-5.4L7 12Zm9.5-4.3v8.6L11.2 12l5.3-4.3Z"
+                      stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div class="tech-meta">
+                  <h4 class="tech-name">VS Code</h4>
+                  <p class="tech-desc">Daily editor, debugging &amp; workspace productivity.</p>
+                </div>
+              </article>
+
+              <article class="tech-card" style="--card-idx: 3;">
+                <div class="tech-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" stroke="currentColor" stroke-width="1.7" />
+                    <path d="M7.5 9.5 10.5 12l-3 2.5M12 14.5h4.5" stroke="currentColor" stroke-width="1.7"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div class="tech-meta">
+                  <h4 class="tech-name">Linux</h4>
+                  <p class="tech-desc">Command-line tooling, shell workflows &amp; environments.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Category 5: Core Concepts -->
+          <div class="skills-group skills-span-12">
+            <div class="skills-cat-header">
+              <span class="skills-cat-index">05</span>
+              <h3 class="skills-cat-title">Core Concepts</h3>
+            </div>
+            <div class="skills-cards-grid cols-3">
+              <article class="tech-card" style="--card-idx: 0;">
+                <div class="tech-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="5.5" r="2" stroke="currentColor" stroke-width="1.7" />
+                    <circle cx="6.5" cy="17.5" r="2" stroke="currentColor" stroke-width="1.7" />
+                    <circle cx="17.5" cy="17.5" r="2" stroke="currentColor" stroke-width="1.7" />
+                    <path d="M12 7.5v3.5m0 0-4.5 4.8m4.5-4.8 4.5 4.8" stroke="currentColor" stroke-width="1.7"
+                      stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div class="tech-meta">
+                  <h4 class="tech-name">Data Structures &amp; Algorithms</h4>
+                  <p class="tech-desc">Trees, graphs, complexity analysis &amp; structured problem solving.</p>
+                </div>
+              </article>
+
+              <article class="tech-card" style="--card-idx: 1;">
+                <div class="tech-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <rect x="4" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7" />
+                    <rect x="13" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7" />
+                    <rect x="8.5" y="13" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7" />
+                    <path d="M7.5 11v1.5h9V11" stroke="currentColor" stroke-width="1.5" />
+                  </svg>
+                </div>
+                <div class="tech-meta">
+                  <h4 class="tech-name">OOP</h4>
+                  <p class="tech-desc">Modular classes, encapsulation, inheritance &amp; clean abstractions.</p>
+                </div>
+              </article>
+
+              <article class="tech-card" style="--card-idx: 2;">
+                <div class="tech-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M4 7.5C4 5.8 7.6 4.5 12 4.5s8 1.3 8 3v9c0 1.7-3.6 3-8 3s-8-1.3-8-3v-9Z"
+                      stroke="currentColor" stroke-width="1.7" />
+                    <path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3M9 9.5h6" stroke="currentColor" stroke-width="1.6"
+                      stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div class="tech-meta">
+                  <h4 class="tech-name">DBMS</h4>
+                  <p class="tech-desc">Normalization, ER modeling, indexing &amp; relational querying.</p>
+                </div>
+              </article>
+            </div>
           </div>
 
         </div>
       </div>
     </section>
 
-    <!-- CONTACT SECTION -->
-    <section id="contact">
+    <!-- SELECTED WORK / PROJECTS SECTION (Editorial Showcase — Things I've Built) -->
+    <section id="projects" class="projects-editorial" aria-labelledby="projects-heading">
       <div class="container">
-        <div class="section-header">
-          <div class="section-index">05 — CONTACT</div>
-          <h2 class="section-title">LET'S CONNECT</h2>
+        <div class="projects-editorial-header">
+          <div class="projects-header-left">
+            <div class="projects-kicker">
+              <span class="projects-kicker-num">03 / SELECTED WORK</span>
+              <span class="projects-kicker-concept">Things I&#39;ve Built.</span>
+            </div>
+            <h2 id="projects-heading" class="projects-display-heading">
+              Turning ideas into reality.
+            </h2>
+          </div>
+          <p class="projects-intro">
+            Selected academic, hackathon, and multi-agent engineering builds focused on practical workflows and clean
+            architecture.
+          </p>
         </div>
 
-        <div class="contact-wrapper">
-          <div class="contact-info">
-            <h3>Get in touch</h3>
-            <p>
-              I am open to internship opportunities, software development roles, and technical collaborations. Feel free to reach out via email or explore my repositories on GitHub.
+        <div class="projects-asymmetric-grid">
+
+          <!-- Project 1: Syllabus Booklet Management System (Featured Full-Width Split) -->
+          <article class="editorial-project-card is-featured span-12" style="--proj-idx: 0;">
+            <div class="project-preview-frame">
+              <div class="project-preview-media preview-blueprint">
+                <div class="preview-browser-bar" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                  <span class="preview-bar-label">01 // SYLLABUS BOOKLET SYSTEM</span>
+                </div>
+                <div class="preview-placeholder-canvas">
+                  <div class="preview-grid-overlay"></div>
+                  <div class="preview-placeholder-badge">PREVIEW SCREENSHOT PLACEHOLDER</div>
+                  <p class="preview-placeholder-note">Add your actual application screenshot here
+                    (<code>assets/project-syllabus.png</code>)</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="editorial-project-body">
+              <div>
+                <div class="editorial-project-meta">
+                  <span class="project-index-tag">01 / FEATURED BUILD</span>
+                  <span class="project-domain-tag">Academic Management</span>
+                </div>
+                <h3 class="editorial-project-title">Syllabus Booklet Management System</h3>
+                <p class="editorial-project-desc">
+                  A web-based platform that helps manage course syllabus information through teacher and administrator
+                  workflows and generates the final college-format PDF.
+                </p>
+
+                <div class="project-details-grid">
+                  <div class="project-detail-block">
+                    <span class="detail-label">Problem Statement</span>
+                    <p>Collecting course syllabi from multiple faculty members and formatting a unified college syllabus
+                      booklet manually is slow and inconsistent.</p>
+                  </div>
+                  <div class="project-detail-block">
+                    <span class="detail-label">My Contribution</span>
+                    <p>Designed and implemented the teacher submission and admin compilation workflows leading to
+                      structured college-format PDF generation.</p>
+                  </div>
+                </div>
+
+                <div class="editorial-tech-tags">
+                  <span class="editorial-tag">React</span>
+                  <span class="editorial-tag">MySQL</span>
+                  <span class="editorial-tag">HTML</span>
+                  <span class="editorial-tag">CSS</span>
+                  <span class="editorial-tag">JavaScript</span>
+                  <span class="editorial-tag">PDF Generation</span>
+                </div>
+              </div>
+
+              <div class="editorial-project-actions">
+                <a href="https://github.com/krushna1-web" target="_blank" rel="noopener noreferrer"
+                  class="btn-project-github">
+                  <span>View on GitHub</span>
+                  <span class="btn-arrow" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: AI Teaching Tutor – MIT Velora Hackathon (Asymmetric Span 7) -->
+          <article class="editorial-project-card span-7" style="--proj-idx: 1;">
+            <div class="project-preview-frame">
+              <div class="project-preview-media preview-blueprint">
+                <div class="preview-browser-bar" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                  <span class="preview-bar-label">02 // MIT VELORA HACKATHON</span>
+                </div>
+                <div class="preview-placeholder-canvas">
+                  <div class="preview-grid-overlay"></div>
+                  <div class="preview-placeholder-badge">PREVIEW SCREENSHOT PLACEHOLDER</div>
+                  <p class="preview-placeholder-note">Add your actual application screenshot here</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="editorial-project-body">
+              <div>
+                <div class="editorial-project-meta">
+                  <span class="project-index-tag">02 / HACKATHON</span>
+                  <span class="project-domain-tag">EdTech &amp; Multilingual</span>
+                </div>
+                <h3 class="editorial-project-title">AI Teaching Tutor – MIT Velora Hackathon</h3>
+                <p class="editorial-project-desc">
+                  A multilingual learning platform designed to support learners from beginner to advanced levels, with
+                  coding practice and native-language learning features.
+                </p>
+
+                <div class="project-details-grid">
+                  <div class="project-detail-block">
+                    <span class="detail-label">Problem Statement</span>
+                    <p>Learners progressing from beginner to advanced programming often lack interactive coding practice
+                      paired with native-language guidance.</p>
+                  </div>
+                  <div class="project-detail-block">
+                    <span class="detail-label">My Contribution</span>
+                    <p>Built the interactive web learning experience, coding practice interface, and multilingual
+                      support flow during the MIT Velora Hackathon.</p>
+                  </div>
+                </div>
+
+                <div class="editorial-tech-tags">
+                  <span class="editorial-tag">HTML</span>
+                  <span class="editorial-tag">CSS</span>
+                  <span class="editorial-tag">JavaScript</span>
+                  <span class="editorial-tag">AI Tutoring</span>
+                  <span class="editorial-tag">Multilingual Web</span>
+                </div>
+              </div>
+
+              <div class="editorial-project-actions">
+                <a href="https://github.com/krushna1-web" target="_blank" rel="noopener noreferrer"
+                  class="btn-project-github">
+                  <span>View on GitHub</span>
+                  <span class="btn-arrow" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Insurance Policy Assistant (Asymmetric Span 5) -->
+          <article class="editorial-project-card span-5" style="--proj-idx: 2;">
+            <div class="project-preview-frame">
+              <div class="project-preview-media preview-blueprint">
+                <div class="preview-browser-bar" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                  <span class="preview-bar-label">03 // POLICY ASSISTANT</span>
+                </div>
+                <div class="preview-placeholder-canvas">
+                  <div class="preview-grid-overlay"></div>
+                  <div class="preview-placeholder-badge">PREVIEW SCREENSHOT PLACEHOLDER</div>
+                  <p class="preview-placeholder-note">Add your actual application screenshot here</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="editorial-project-body">
+              <div>
+                <div class="editorial-project-meta">
+                  <span class="project-index-tag">03 / DOCUMENT AI</span>
+                  <span class="project-domain-tag">PDF Q&amp;A &amp; Citations</span>
+                </div>
+                <h3 class="editorial-project-title">Insurance Policy Assistant</h3>
+                <p class="editorial-project-desc">
+                  A document-based policy assistant that extracts information from insurance PDFs and answers
+                  policy-related questions with supporting citations.
+                </p>
+
+                <div class="project-details-grid single-col">
+                  <div class="project-detail-block">
+                    <span class="detail-label">Problem Statement</span>
+                    <p>Reading lengthy insurance PDFs to locate coverage rules and clauses is time-consuming and prone
+                      to missed details.</p>
+                  </div>
+                  <div class="project-detail-block">
+                    <span class="detail-label">My Contribution</span>
+                    <p>Developed the Python PDF extraction and retrieval-augmented Q&amp;A workflow returning grounded
+                      answers with source citations.</p>
+                  </div>
+                </div>
+
+                <div class="editorial-tech-tags">
+                  <span class="editorial-tag">Python</span>
+                  <span class="editorial-tag">PDF Extraction</span>
+                  <span class="editorial-tag">RAG Pipeline</span>
+                </div>
+              </div>
+
+              <div class="editorial-project-actions">
+                <a href="https://github.com/krushna1-web" target="_blank" rel="noopener noreferrer"
+                  class="btn-project-github">
+                  <span>View on GitHub</span>
+                  <span class="btn-arrow" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: Swarm Debugger (Featured Reversed Full-Width Split) -->
+          <article class="editorial-project-card is-featured is-reversed span-12" style="--proj-idx: 3;">
+            <div class="project-preview-frame">
+              <div class="project-preview-media preview-blueprint">
+                <div class="preview-browser-bar" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                  <span class="preview-bar-label">04 // SWARM DEBUGGER</span>
+                </div>
+                <div class="preview-placeholder-canvas">
+                  <div class="preview-grid-overlay"></div>
+                  <div class="preview-placeholder-badge">PREVIEW SCREENSHOT PLACEHOLDER</div>
+                  <p class="preview-placeholder-note">Add your actual application screenshot here</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="editorial-project-body">
+              <div>
+                <div class="editorial-project-meta">
+                  <span class="project-index-tag">04 / MULTI-AGENT SYSTEM</span>
+                  <span class="project-domain-tag">AI Debugging</span>
+                </div>
+                <h3 class="editorial-project-title">Swarm Debugger</h3>
+                <p class="editorial-project-desc">
+                  A multi-agent debugging system with Prosecutor, Defender and Judge agents for analyzing code issues.
+                </p>
+
+                <div class="project-details-grid">
+                  <div class="project-detail-block">
+                    <span class="detail-label">Problem Statement</span>
+                    <p>Single-pass debugging analysis can overlook competing failure causes and edge cases in
+                      non-trivial code.</p>
+                  </div>
+                  <div class="project-detail-block">
+                    <span class="detail-label">My Contribution</span>
+                    <p>Built the multi-agent debugging pipeline and interactive UI orchestrating Prosecutor, Defender,
+                      and Judge agents.</p>
+                  </div>
+                </div>
+
+                <div class="editorial-tech-tags">
+                  <span class="editorial-tag">React</span>
+                  <span class="editorial-tag">TypeScript</span>
+                  <span class="editorial-tag">FastAPI</span>
+                  <span class="editorial-tag">LangGraph</span>
+                  <span class="editorial-tag">Ollama</span>
+                </div>
+              </div>
+
+              <div class="editorial-project-actions">
+                <a href="https://github.com/krushna1-web" target="_blank" rel="noopener noreferrer"
+                  class="btn-project-github">
+                  <span>View on GitHub</span>
+                  <span class="btn-arrow" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE & EDUCATION SECTION (Editorial Timeline — My Journey So Far) -->
+    <section id="experience" class="journey-editorial" aria-labelledby="journey-heading">
+      <div class="container">
+        <div class="journey-editorial-header">
+          <div class="journey-header-left">
+            <div class="journey-kicker">
+              <span class="journey-kicker-num">04 / MY JOURNEY</span>
+              <span class="journey-kicker-concept">My Journey So Far.</span>
+            </div>
+            <h2 id="journey-heading" class="journey-display-heading">
+              Learning, building and growing.
+            </h2>
+          </div>
+          <p class="journey-intro">
+            Academic milestones, hackathon builds, and practical technical experiences shaping my engineering path.
+          </p>
+        </div>
+
+        <div class="journey-timeline" id="journey-timeline">
+          <!-- Vertical Timeline Connector & Scroll-Drawn Line -->
+          <div class="timeline-rail" aria-hidden="true">
+            <div class="timeline-rail-fill" id="timeline-rail-fill"></div>
+          </div>
+
+          <!-- 1. Education -->
+          <article class="timeline-entry" data-timeline-idx="0">
+            <div class="timeline-node" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 4 3 8.5 12 13l9-4.5L12 4Z" stroke="currentColor" stroke-width="1.7"
+                  stroke-linejoin="round" />
+                <path d="M6.5 10.5v5.2c0 1.7 2.5 3.3 5.5 3.3s5.5-1.6 5.5-3.3v-5.2" stroke="currentColor"
+                  stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="timeline-card">
+              <div class="timeline-card-top">
+                <span class="timeline-category-tag">Education</span>
+                <span class="timeline-date-pill">Second Year · Pursuing</span>
+              </div>
+              <h3 class="timeline-title">B.E. in Computer Engineering</h3>
+              <p class="timeline-org">Pimpri Chinchwad College of Engineering (PCCOE), Nigdi</p>
+              <p class="timeline-desc">
+                Currently pursuing my second year in Computer Engineering, building a strong foundation in algorithms,
+                software systems, and database engineering.
+              </p>
+              <div class="timeline-meta-note">Admission &amp; graduation years: ready for exact dates</div>
+            </div>
+          </article>
+
+          <!-- 2. Internship (Ready for user input) -->
+          <article class="timeline-entry" data-timeline-idx="1">
+            <div class="timeline-node" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="3.5" y="7" width="17" height="12.5" rx="2.2" stroke="currentColor" stroke-width="1.7" />
+                <path d="M9 7V5.2A1.7 1.7 0 0 1 10.7 3.5h2.6A1.7 1.7 0 0 1 15 5.2V7M3.5 12h17" stroke="currentColor"
+                  stroke-width="1.7" />
+              </svg>
+            </div>
+            <div class="timeline-card">
+              <div class="timeline-card-top">
+                <span class="timeline-category-tag">Internship <span class="timeline-editable-badge">Input
+                    Needed</span></span>
+                <span class="timeline-date-pill">[Duration / Dates]</span>
+              </div>
+              <h3 class="timeline-title">[Internship Role Title]</h3>
+              <p class="timeline-org">[Organization / Company Name]</p>
+              <p class="timeline-desc">
+                [Add your completed internship project work, technologies used, and key engineering contributions here.]
+              </p>
+            </div>
+          </article>
+
+          <!-- 3. Hackathons: MIT Velora & SIH 2026 -->
+          <article class="timeline-entry" data-timeline-idx="2">
+            <div class="timeline-node" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M8 4.5h8v5a4 4 0 0 1-8 0v-5ZM8 6.5H5a1.5 1.5 0 0 0-1.5 1.5v1A2.5 2.5 0 0 0 6 11.5h2M16 6.5h3a1.5 1.5 0 0 1 1.5 1.5v1A2.5 2.5 0 0 1 18 11.5h-2M12 13.5v4.5M8.5 19.5h7"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="timeline-card">
+              <div class="timeline-card-top">
+                <span class="timeline-category-tag">Hackathons</span>
+                <span class="timeline-date-pill">2026 Milestones</span>
+              </div>
+              <h3 class="timeline-title">Hackathon Finalist &amp; National Selection</h3>
+              <p class="timeline-org">MIT Velora Hackathon &amp; Smart India Hackathon (SIH) 2026</p>
+              <ul class="timeline-list">
+                <li><strong>MIT Velora Hackathon — Finalist:</strong> Built the AI Teaching Tutor multilingual coding
+                  and native-language learning platform.</li>
+                <li><strong>SIH 2026:</strong> <span class="timeline-editable-inline">[Add exact selection / nomination
+                    milestone wording]</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- 4. Technical Activities -->
+          <article class="timeline-entry" data-timeline-idx="3">
+            <div class="timeline-node" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M8 8 4 12l4 4M16 8l4 4-4 4M13.5 6.5l-3 11" stroke="currentColor" stroke-width="1.7"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="timeline-card">
+              <div class="timeline-card-top">
+                <span class="timeline-category-tag">Technical Activities</span>
+                <span class="timeline-date-pill">Academic Term</span>
+              </div>
+              <h3 class="timeline-title">Technical Member &amp; Web Contributor</h3>
+              <p class="timeline-org">ACM Student Chapter / College Technical Committee</p>
+              <ul class="timeline-list">
+                <li>Contributed to event website development, frontend styling, and digital asset integration for
+                  technical fests.</li>
+                <li>Collaborated on student technical workshops, hackathon organizing committees, and coding challenges.
+                </li>
+                <li>Maintained code repositories and supported technical presentations for collegiate events.</li>
+              </ul>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS SECTION (White Editorial Gallery — Milestones That Matter) -->
+    <section id="achievements" class="achievements-editorial" aria-labelledby="achievements-heading">
+      <div class="container">
+        <div class="achievements-editorial-header">
+          <div class="achievements-header-left">
+            <div class="achievements-kicker">
+              <span class="achievements-kicker-num">05 / ACHIEVEMENTS</span>
+              <span class="achievements-kicker-concept">Milestones That Matter.</span>
+            </div>
+            <h2 id="achievements-heading" class="achievements-display-heading">
+              Every milestone tells a story.
+            </h2>
+          </div>
+          <p class="achievements-intro">
+            Verified hackathon recognitions, competition selections, and technical milestones along my engineering
+            journey.
+          </p>
+        </div>
+
+        <div class="achievements-gallery-grid">
+
+          <!-- Achievement 01: MIT Velora Hackathon Finalist -->
+          <article class="achievement-card" style="--ach-idx: 0;">
+            <button type="button" class="cert-preview-trigger" data-ach-index="0"
+              data-ach-title="MIT Velora Hackathon — Finalist" data-ach-org="MIT Velora Hackathon"
+              data-ach-year="Verified Milestone"
+              data-ach-desc="Selected as Finalist for building the AI Teaching Tutor multilingual coding and native-language learning platform."
+              aria-label="Open larger certificate preview for MIT Velora Hackathon Finalist">
+              <div class="cert-preview-frame">
+                <div class="cert-preview-surface">
+                  <div class="cert-grid-bg" aria-hidden="true"></div>
+                  <span class="cert-corner-tl" aria-hidden="true"></span>
+                  <span class="cert-corner-br" aria-hidden="true"></span>
+                  <span class="cert-placeholder-pill">CERTIFICATE / EVENT PHOTO PLACEHOLDER</span>
+                  <span class="cert-placeholder-hint">Ready for actual certificate image</span>
+                </div>
+                <span class="cert-zoom-chip" aria-hidden="true">Preview ↗</span>
+              </div>
+            </button>
+
+            <div class="achievement-body">
+              <div class="achievement-meta-row">
+                <span class="achievement-org">MIT Velora Hackathon</span>
+                <span class="achievement-year-pill">Finalist</span>
+              </div>
+              <h3 class="achievement-title">MIT Velora Hackathon Finalist</h3>
+              <p class="achievement-desc">
+                Reached the finalist stage for building the AI Teaching Tutor platform supporting multilingual coding
+                practice from beginner to advanced levels.
+              </p>
+            </div>
+          </article>
+
+          <!-- Achievement 02: SIH 2026 -->
+          <article class="achievement-card" style="--ach-idx: 1;">
+            <button type="button" class="cert-preview-trigger" data-ach-index="1"
+              data-ach-title="Smart India Hackathon (SIH) 2026" data-ach-org="Smart India Hackathon"
+              data-ach-year="2026"
+              data-ach-desc="Add your exact SIH 2026 selection or nomination milestone wording and official certificate/event photo here."
+              aria-label="Open larger preview for Smart India Hackathon 2026">
+              <div class="cert-preview-frame">
+                <div class="cert-preview-surface">
+                  <div class="cert-grid-bg" aria-hidden="true"></div>
+                  <span class="cert-corner-tl" aria-hidden="true"></span>
+                  <span class="cert-corner-br" aria-hidden="true"></span>
+                  <span class="cert-placeholder-pill">CERTIFICATE / EVENT PHOTO PLACEHOLDER</span>
+                  <span class="cert-placeholder-hint">Ready for actual SIH 2026 image</span>
+                </div>
+                <span class="cert-zoom-chip" aria-hidden="true">Preview ↗</span>
+              </div>
+            </button>
+
+            <div class="achievement-body">
+              <div class="achievement-meta-row">
+                <span class="achievement-org">Smart India Hackathon</span>
+                <span class="achievement-year-pill">2026</span>
+              </div>
+              <h3 class="achievement-title">SIH 2026 Selection Milestone</h3>
+              <p class="achievement-desc">
+                <span class="achievement-editable-inline">[Add exact SIH 2026 selection / nomination milestone status
+                  and problem statement here.]</span>
+              </p>
+            </div>
+          </article>
+
+          <!-- Achievement 03: Technical Certifications (Ready for Input) -->
+          <article class="achievement-card" style="--ach-idx: 2;">
+            <button type="button" class="cert-preview-trigger" data-ach-index="2"
+              data-ach-title="[Technical Certification Title]" data-ach-org="[Issuing Organization]"
+              data-ach-year="[Year]"
+              data-ach-desc="Ready for your verified technical certification details and actual certificate image."
+              aria-label="Open larger preview for Technical Certification">
+              <div class="cert-preview-frame">
+                <div class="cert-preview-surface">
+                  <div class="cert-grid-bg" aria-hidden="true"></div>
+                  <span class="cert-corner-tl" aria-hidden="true"></span>
+                  <span class="cert-corner-br" aria-hidden="true"></span>
+                  <span class="cert-placeholder-pill">CERTIFICATE IMAGE PLACEHOLDER</span>
+                  <span class="cert-placeholder-hint">Ready for actual certificate scan</span>
+                </div>
+                <span class="cert-zoom-chip" aria-hidden="true">Preview ↗</span>
+              </div>
+            </button>
+
+            <div class="achievement-body">
+              <div class="achievement-meta-row">
+                <span class="achievement-org">[Issuing Organization]</span>
+                <span class="achievement-year-pill">[Year]</span>
+              </div>
+              <h3 class="achievement-title">[Technical Certification Title]</h3>
+              <p class="achievement-desc">
+                <span class="achievement-editable-inline">[Add verified certification name, issuing platform, and core
+                  skills covered.]</span>
+              </p>
+            </div>
+          </article>
+
+          <!-- Achievement 04: Verified Coding / Competition Achievement (Ready for Input) -->
+          <article class="achievement-card" style="--ach-idx: 3;">
+            <button type="button" class="cert-preview-trigger" data-ach-index="3"
+              data-ach-title="[Coding / Competition Achievement]" data-ach-org="[Competition / Platform]"
+              data-ach-year="[Year]"
+              data-ach-desc="Ready for your verified coding contest or competition milestone and certificate/event photo."
+              aria-label="Open larger preview for Coding and Competition Achievement">
+              <div class="cert-preview-frame">
+                <div class="cert-preview-surface">
+                  <div class="cert-grid-bg" aria-hidden="true"></div>
+                  <span class="cert-corner-tl" aria-hidden="true"></span>
+                  <span class="cert-corner-br" aria-hidden="true"></span>
+                  <span class="cert-placeholder-pill">CERTIFICATE / EVENT PHOTO PLACEHOLDER</span>
+                  <span class="cert-placeholder-hint">Ready for actual proof / image</span>
+                </div>
+                <span class="cert-zoom-chip" aria-hidden="true">Preview ↗</span>
+              </div>
+            </button>
+
+            <div class="achievement-body">
+              <div class="achievement-meta-row">
+                <span class="achievement-org">[Competition / Platform]</span>
+                <span class="achievement-year-pill">[Year]</span>
+              </div>
+              <h3 class="achievement-title">[Coding / Competition Achievement]</h3>
+              <p class="achievement-desc">
+                <span class="achievement-editable-inline">[Add verified competition rank, coding milestone, or award
+                  details.]</span>
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Certificate Gallery Lightbox Modal -->
+    <div id="cert-lightbox" class="cert-lightbox" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title"
+      aria-hidden="true">
+      <div class="cert-lightbox-backdrop" id="cert-lightbox-backdrop"></div>
+      <div class="cert-lightbox-dialog">
+        <div class="cert-lightbox-header">
+          <div class="cert-lightbox-meta">
+            <span id="cert-modal-org" class="cert-modal-org"></span>
+            <span id="cert-modal-year" class="cert-modal-year"></span>
+          </div>
+          <div class="cert-lightbox-controls">
+            <button id="cert-prev-btn" class="cert-ctrl-btn" type="button" aria-label="Previous achievement">←</button>
+            <button id="cert-next-btn" class="cert-ctrl-btn" type="button" aria-label="Next achievement">→</button>
+            <button id="cert-close-btn" class="cert-close-btn" type="button" aria-label="Close preview">✕</button>
+          </div>
+        </div>
+        <div class="cert-lightbox-stage" id="cert-lightbox-stage">
+          <div class="cert-modal-placeholder" id="cert-modal-visual"></div>
+        </div>
+        <div class="cert-lightbox-footer">
+          <h3 id="cert-modal-title" class="cert-modal-title"></h3>
+          <p id="cert-modal-desc" class="cert-modal-desc"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT SECTION (Warm Ivory Editorial — Let's Build Something Together) -->
+    <section id="contact" class="contact-editorial" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-editorial-grid">
+
+          <!-- Left Column: Kicker, Heading, Description & Real Contact Links -->
+          <div class="contact-left-col">
+            <div class="contact-kicker">
+              <span class="contact-kicker-num">06 / GET IN TOUCH</span>
+              <span class="contact-kicker-concept">Let&#39;s Build Something Together.</span>
+            </div>
+
+            <h2 id="contact-heading" class="contact-display-heading">
+              Have an idea? <span class="accent-blue">Let&#39;s talk.</span>
+            </h2>
+
+            <p class="contact-lead">
+              I&#39;m always interested in connecting with developers, exploring opportunities and building meaningful
+              projects.
             </p>
-            <a href="mailto:kgbagul246@gmail.com" class="btn btn-primary">Email Me</a>
+
+            <div class="contact-social-list">
+              <a href="mailto:kgbagul246@gmail.com" class="contact-social-card">
+                <span class="social-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <rect x="3.5" y="5.5" width="17" height="13" rx="2" stroke="currentColor" stroke-width="1.7" />
+                    <path d="m4.5 7 7.5 5.5L19.5 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span class="social-meta">
+                  <span class="social-label">Email</span>
+                  <span class="social-value">kgbagul246@gmail.com</span>
+                </span>
+                <span class="social-arrow" aria-hidden="true">↗</span>
+              </a>
+
+              <a href="https://github.com/krushna1-web" target="_blank" rel="noopener noreferrer"
+                class="contact-social-card">
+                <span class="social-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M12 3a9 9 0 0 0-2.85 17.54c.45.08.62-.2.62-.43v-1.5c-2.5.54-3.03-1.06-3.03-1.06-.41-1.04-1-1.32-1-1.32-.82-.56.06-.55.06-.55.9.06 1.38.93 1.38.93.8 1.38 2.11.98 2.62.75.08-.58.31-.98.57-1.2-2-.23-4.1-1-4.1-4.44 0-.98.35-1.78.93-2.4-.09-.23-.4-1.14.09-2.38 0 0 .76-.24 2.48.92a8.6 8.6 0 0 1 4.52 0c1.72-1.16 2.48-.92 2.48-.92.49 1.24.18 2.15.09 2.38.58.62.93 1.42.93 2.4 0 3.45-2.1 4.21-4.11 4.43.32.28.61.82.61 1.66v2.46c0 .24.16.52.62.43A9 9 0 0 0 12 3Z"
+                      stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span class="social-meta">
+                  <span class="social-label">GitHub</span>
+                  <span class="social-value">github.com/krushna1-web</span>
+                </span>
+                <span class="social-arrow" aria-hidden="true">↗</span>
+              </a>
+
+              <div class="contact-social-card is-pending" aria-label="LinkedIn profile URL pending">
+                <span class="social-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <rect x="3.5" y="3.5" width="17" height="17" rx="3" stroke="currentColor" stroke-width="1.7" />
+                    <path d="M8 10.5v6M8 7.5v.5M12 16.5v-3.5a2 2 0 1 1 4 0v3.5" stroke="currentColor" stroke-width="1.7"
+                      stroke-linecap="round" />
+                  </svg>
+                </span>
+                <span class="social-meta">
+                  <span class="social-label">LinkedIn <span class="social-pending-pill">URL NEEDED</span></span>
+                  <span class="social-value">krushna-bagul (add exact profile URL)</span>
+                </span>
+              </div>
+            </div>
           </div>
 
-          <div class="contact-actions">
-            <a href="https://github.com/krushna1-web" target="_blank" rel="noopener noreferrer" class="contact-link-row">
-              <span>GITHUB // krushna1-web</span>
-              <span class="arrow">↗</span>
-            </a>
-            <a href="https://linkedin.com/in/" target="_blank" rel="noopener noreferrer" class="contact-link-row">
-              <span>LINKEDIN // krushna-bagul <span class="placeholder-badge">LINK</span></span>
-              <span class="arrow">↗</span>
-            </a>
-            <a href="#contact" class="contact-link-row">
-              <span>RESUME // view-pdf <span class="placeholder-badge">FILE</span></span>
-              <span class="arrow">↓</span>
-            </a>
+          <!-- Right Column: Accessible Contact Form -->
+          <div class="contact-form-panel">
+            <form id="contact-form" class="editorial-form" data-endpoint="" novalidate>
+              <div class="form-field-row" style="--field-idx: 0;">
+                <label for="contact-name" class="form-label">Name</label>
+                <input id="contact-name" name="name" type="text" class="form-input" placeholder="Your full name"
+                  autocomplete="name" required>
+                <span id="error-name" class="form-error" role="alert"></span>
+              </div>
+
+              <div class="form-field-row" style="--field-idx: 1;">
+                <label for="contact-email" class="form-label">Email</label>
+                <input id="contact-email" name="email" type="email" class="form-input" placeholder="you@example.com"
+                  autocomplete="email" required>
+                <span id="error-email" class="form-error" role="alert"></span>
+              </div>
+
+              <div class="form-field-row" style="--field-idx: 2;">
+                <label for="contact-subject" class="form-label">Subject</label>
+                <input id="contact-subject" name="subject" type="text" class="form-input"
+                  placeholder="Project inquiry, collaboration, or opportunity" required>
+                <span id="error-subject" class="form-error" role="alert"></span>
+              </div>
+
+              <div class="form-field-row" style="--field-idx: 3;">
+                <label for="contact-message" class="form-label">Message</label>
+                <textarea id="contact-message" name="message" rows="4" class="form-input form-textarea"
+                  placeholder="Tell me about what you're building or how we can work together..." required></textarea>
+                <span id="error-message" class="form-error" role="alert"></span>
+              </div>
+
+              <div class="form-field-row form-submit-row" style="--field-idx: 4;">
+                <button id="contact-submit-btn" type="submit" class="btn-form-submit">
+                  <span class="submit-label">Send Message</span>
+                  <span class="btn-arrow" aria-hidden="true">→</span>
+                </button>
+              </div>
+
+              <div id="contact-form-status" class="form-status-banner" role="status" aria-live="polite"></div>
+            </form>
           </div>
+
         </div>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER -->
-  <footer class="footer">
+  <!-- FOOTER (Simple Ending. Strong Impression.) -->
+  <footer class="footer footer-charcoal" role="contentinfo">
     <div class="container">
-      <div class="footer-content">
-        <div>KRUSHNA BAGUL / PORTFOLIO &nbsp;·&nbsp; 2026</div>
-        <div>Designed &amp; Engineered with clean code and cinematic aesthetics</div>
+      <div class="footer-top-grid">
+        <div class="footer-brand-col">
+          <a href="#hero" class="footer-brand-code">KB <span class="footer-accent">/</span> PORTFOLIO</a>
+          <div class="footer-name">Krushna Bagul</div>
+          <p class="footer-role">Developer · Problem Solver</p>
+        </div>
+
+        <nav class="footer-col" aria-label="Footer navigation">
+          <div class="footer-col-label">Navigation</div>
+          <ul class="footer-link-list">
+            <li><a href="#about" class="footer-link">About</a></li>
+            <li><a href="#skills" class="footer-link">Skills</a></li>
+            <li><a href="#projects" class="footer-link">Projects</a></li>
+            <li><a href="#experience" class="footer-link">Experience</a></li>
+            <li><a href="#achievements" class="footer-link">Achievements</a></li>
+            <li><a href="#contact" class="footer-link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-col">
+          <div class="footer-col-label">Social</div>
+          <ul class="footer-link-list">
+            <li>
+              <a href="https://github.com/krushna1-web" target="_blank" rel="noopener noreferrer" class="footer-link">
+                GitHub <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="#contact" class="footer-link footer-link-muted" title="Add exact LinkedIn URL in Contact">
+                LinkedIn <span class="footer-pending-tag">Pending</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:kgbagul246@gmail.com" class="footer-link">
+                Email <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-top-action">
+          <button id="back-to-top-btn" type="button" class="btn-back-to-top" aria-label="Scroll back to top">
+            <span>Back to Top</span>
+            <span class="top-arrow" aria-hidden="true">↑</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <div>&copy; <span id="footer-year"></span> Krushna Bagul.</div>
+        <div>Designed &amp; Built by Krushna Bagul.</div>
       </div>
     </div>
   </footer>
 
   <!-- Scripts -->
-  <script src="js/mountain-dawn.js?v=20261205"></script>
-  <script src="js/particles.js?v=20261205"></script>
-  <script src="js/main.js?v=20261205"></script>
+  <script src="js/mountain-dawn.js?v=20261205_17"></script>
+  <script src="js/particles.js?v=20261205_17"></script>
+  <script src="js/main.js?v=20261205_17"></script>
 </body>
+
 </html>

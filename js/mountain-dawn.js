@@ -242,17 +242,36 @@
     ctx.restore();
   }
 
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let rafRunning = false;
+
+  function ensureRunning() {
+    if (prefersReducedMotion || rafRunning) return;
+    if (document.hidden || window.scrollY > height * 1.15) return;
+    rafRunning = true;
+    requestAnimationFrame(animate);
+  }
+
   // Main Loop
   function animate(timestamp) {
     if (!startTime) startTime = timestamp;
     const elapsed = timestamp - startTime;
 
+    // Pause RAF completely while occluded below hero or tab is hidden
+    const heroOccluded = window.scrollY > height * 1.15;
+    if (document.hidden || heroOccluded) {
+      rafRunning = false;
+      return;
+    }
+
     // Smooth mouse lerp
-    mouse.x += (mouse.targetX - mouse.x) * 0.05;
-    mouse.y += (mouse.targetY - mouse.y) * 0.05;
+    if (!prefersReducedMotion) {
+      mouse.x += (mouse.targetX - mouse.x) * 0.05;
+      mouse.y += (mouse.targetY - mouse.y) * 0.05;
+    }
 
     // Subtle 3D mouse parallax on background image
-    if (bgImg) {
+    if (bgImg && !prefersReducedMotion) {
       const px = (-mouse.x * 12).toFixed(2);
       const py = (-mouse.y * 8).toFixed(2);
       bgImg.style.transform = `translate3d(${px}px, ${py}px, 0) scale(1.025)`;
@@ -265,32 +284,48 @@
 
     if (dawnTriggered) {
       const dawnElapsed = timestamp - dawnStartTime;
-      const rawProgress = Math.min(1, Math.max(0, dawnElapsed / dawnTransitionDuration));
+      const rawProgress = prefersReducedMotion
+        ? 1
+        : Math.min(1, Math.max(0, dawnElapsed / dawnTransitionDuration));
       dawnProgress = easeInOutCubic(rawProgress);
     } else {
-      dawnProgress = 0;
+      dawnProgress = prefersReducedMotion ? 0.65 : 0;
     }
 
     ctx.clearRect(0, 0, width, height);
 
     drawStars(dawnProgress, timestamp);
-    maybeSpawnMeteor(timestamp);
-    drawMeteors();
+    if (!prefersReducedMotion) {
+      maybeSpawnMeteor(timestamp);
+      drawMeteors();
+    }
     drawSunriseBloom(dawnProgress, timestamp);
 
     const laptop = getLaptopCoordinates();
     drawLaptopScreenGlow(laptop.x, laptop.y, timestamp);
 
-    requestAnimationFrame(animate);
+    if (!prefersReducedMotion) {
+      requestAnimationFrame(animate);
+    } else {
+      rafRunning = false;
+    }
   }
 
   window.addEventListener('resize', () => {
     resize();
     initStars();
+    if (prefersReducedMotion) requestAnimationFrame(animate);
+    else ensureRunning();
   });
+
+  if (!prefersReducedMotion) {
+    window.addEventListener('scroll', ensureRunning, { passive: true });
+    document.addEventListener('visibilitychange', ensureRunning);
+  }
 
   resize();
   initStars();
+  rafRunning = true;
   requestAnimationFrame(animate);
 
 })();
