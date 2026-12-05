@@ -12,9 +12,21 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   
   <!-- Portfolio Styling -->
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20261205_4">
 </head>
 <body class="intro-active">
+
+  <!-- Fullscreen Startup Video Intro -->
+  <div id="video-intro-overlay" aria-label="Intro video">
+    <video id="intro-video" autoplay muted playsinline preload="auto">
+      <source src="assets/gemini_generated_video_62035b4b.mp4?v=20261205_2" type="video/mp4">
+    </video>
+    <div class="video-intro-vignette"></div>
+    <div class="video-intro-controls">
+      <button id="video-sound-btn" type="button" aria-label="Unmute intro video">Unmute</button>
+      <button id="intro-skip-btn" type="button" aria-label="Skip intro">Skip Intro →</button>
+    </div>
+  </div>
 
   <!-- Fullscreen Cinematic Flash Overlay -->
   <div id="flash-overlay"></div>
@@ -412,8 +424,8 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="js/mountain-dawn.js"></script>
-  <script src="js/particles.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/mountain-dawn.js?v=20261205"></script>
+  <script src="js/particles.js?v=20261205"></script>
+  <script src="js/main.js?v=20261205"></script>
 </body>
 </html>

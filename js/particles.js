@@ -344,14 +344,17 @@
     const heroContent = document.querySelector('.hero-content');
     const heroVisual = document.querySelector('.hero-visual-wrapper');
     const navHeader = document.querySelector('.nav-header');
+    const skipBtn = document.getElementById('intro-skip-btn');
 
     if (heroContent) heroContent.classList.add('revealed');
     if (heroVisual) heroVisual.classList.add('revealed');
     if (navHeader) navHeader.classList.add('visible');
+    if (skipBtn) skipBtn.classList.add('hidden');
   }
 
   // Main Render Loop
   let lastLightningTime = 0;
+  let animRunning = false;
   function animate(timestamp) {
     if (!startTime) startTime = timestamp;
     const elapsed = timestamp - startTime;
@@ -503,10 +506,109 @@
     }
   });
 
-  // Start Intro Sequence
+  // Startup Video Intro -> Remaining Particle & Dawn Sequence
+  const videoOverlay = document.getElementById('video-intro-overlay');
+  const introVideo = document.getElementById('intro-video');
+  const soundBtn = document.getElementById('video-sound-btn');
+  const skipBtn = document.getElementById('intro-skip-btn');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function dismissVideoOverlay() {
+    if (!videoOverlay) return;
+    videoOverlay.classList.add('fading-out');
+    setTimeout(() => {
+      videoOverlay.classList.add('hidden');
+      if (introVideo) introVideo.pause();
+    }, 760);
+  }
+
+  function startParticleSequence() {
+    if (animRunning) return;
+    animRunning = true;
+    dismissVideoOverlay();
+    startTime = null;
+    requestAnimationFrame(animate);
+  }
+
+  function skipAllIntro() {
+    if (introVideo) introVideo.pause();
+    if (videoOverlay) {
+      videoOverlay.classList.add('fading-out');
+      videoOverlay.classList.add('hidden');
+    }
+    if (typeof window.triggerMountainDawn === 'function') {
+      window.triggerMountainDawn();
+    }
+    revealHeroUI();
+    computeHeaderAnchor();
+    particles.forEach(p => {
+      p.toX = finalCenterX + p.relX * finalScale;
+      p.toY = finalCenterY + p.relY * finalScale;
+      p.x = p.toX;
+      p.y = p.toY;
+      p.size = p.baseSize * 0.84;
+      p.alpha = p.baseAlpha;
+    });
+    state = 'settled';
+    if (!animRunning) {
+      animRunning = true;
+      requestAnimationFrame(animate);
+    }
+  }
+
   document.body.classList.add('intro-active');
   setupCanvas();
   initParticles();
-  requestAnimationFrame(animate);
+
+  if (videoOverlay && introVideo) {
+    const safetyTimer = setTimeout(startParticleSequence, 18000);
+
+    const finishVideo = () => {
+      clearTimeout(safetyTimer);
+      startParticleSequence();
+    };
+
+    introVideo.muted = true;
+    introVideo.defaultMuted = true;
+    introVideo.addEventListener('ended', finishVideo, { once: true });
+    introVideo.addEventListener('error', finishVideo, { once: true });
+    introVideo.addEventListener('timeupdate', () => {
+      if (introVideo.duration && introVideo.currentTime >= introVideo.duration - 0.55) {
+        finishVideo();
+      }
+    });
+
+    const playPromise = introVideo.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        finishVideo();
+      });
+    }
+
+    if (soundBtn) {
+      soundBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        introVideo.muted = !introVideo.muted;
+        soundBtn.textContent = introVideo.muted ? 'Unmute' : 'Mute';
+      });
+    }
+
+    if (skipBtn) {
+      skipBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        clearTimeout(safetyTimer);
+        skipAllIntro();
+      });
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (state !== 'settled' && e.key === 'Escape') {
+        clearTimeout(safetyTimer);
+        skipAllIntro();
+      }
+    });
+  } else {
+    startParticleSequence();
+  }
 
 })();

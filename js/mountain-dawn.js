@@ -258,7 +258,7 @@
       bgImg.style.transform = `translate3d(${px}px, ${py}px, 0) scale(1.025)`;
     }
 
-    if (!dawnTriggered && elapsed > 4500) {
+    if (!dawnTriggered && elapsed > 25000) {
       dawnTriggered = true;
       dawnStartTime = timestamp;
     }
