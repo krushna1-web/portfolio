@@ -17,9 +17,10 @@
   const lightSections = ['about', 'skills', 'projects', 'experience', 'achievements', 'contact']
     .map(id => document.getElementById(id))
     .filter(Boolean);
+  const rootEl = document.documentElement;
+  const heroSection = document.getElementById('hero');
   const heroScrollCue = document.getElementById('hero-scroll-cue');
-  const heroTransition = document.getElementById('hero-about-transition');
-  const bgMountainImg = document.getElementById('bg-mountain-img');
+  const aboutEl = document.getElementById('about');
   const aboutStage = document.querySelector('.about-portrait-stage');
   const geoOffset = document.querySelector('.portrait-geo-offset');
   const geoDots = document.querySelector('.portrait-geo-dots');
@@ -37,11 +38,9 @@
   }
 
   function clearParallax() {
-    if (bgMountainImg) bgMountainImg.style.setProperty('--hero-px-y', '0px');
-    if (heroTransition) {
-      heroTransition.style.setProperty('--hero-exit', '0');
-      heroTransition.style.setProperty('--crest-progress', '1');
-    }
+    rootEl.style.setProperty('--hero-fade', '0');
+    rootEl.style.setProperty('--about-fade', '1');
+    if (heroSection) heroSection.classList.remove('is-past');
     [geoOffset, geoDots, floatChip].forEach(el => {
       if (el) el.style.setProperty('--px-y', '0px');
     });
@@ -115,19 +114,17 @@
       heroScrollCue.classList.toggle('is-hidden', scrollY > 90);
     }
 
-    // 2. Active section tracking (reads layout together before DOM writes)
-    let currentSection = '';
-    const refLine = scrollY + Math.max(110, vh * 0.34);
+    // 2. Active section tracking (getBoundingClientRect handles sticky #hero safely)
+    let currentSection = 'hero';
+    const refViewportY = Math.max(120, vh * 0.36);
     const atPageBottom = scrollY + vh >= document.documentElement.scrollHeight - 24;
 
     if (atPageBottom && sections.length > 0) {
       currentSection = sections[sections.length - 1].id;
     } else {
-      for (let i = 0; i < sections.length; i++) {
+      for (let i = sections.length - 1; i >= 1; i--) {
         const sec = sections[i];
-        const top = sec.offsetTop;
-        const height = sec.offsetHeight;
-        if (refLine >= top && refLine < top + height) {
+        if (sec.getBoundingClientRect().top <= refViewportY) {
           currentSection = sec.id;
           break;
         }
@@ -146,10 +143,13 @@
     }
     updateNavIndicator(activeLinkEl);
 
-    // 3. Light theme adaptation when navbar sits over editorial sections
+    // 3. Light theme adaptation when navbar sits over editorial sections (or bright About fade)
     const lightRects = lightSections.map(el => el.getBoundingClientRect());
     if (navHeader) {
-      const overLight = lightRects.some(r => r.top <= 72 && r.bottom >= 72);
+      const overLight = lightRects.some((r, idx) => {
+        const threshold = idx === 0 ? 110 : 72;
+        return r.top <= threshold && r.bottom >= 72;
+      });
       navHeader.classList.toggle('on-light', overLight);
     }
 
@@ -161,14 +161,18 @@
       railProgress = Math.max(0, Math.min(1, (triggerY - rect.top) / Math.max(1, rect.height)));
     }
 
-    // 5. Subtle GPU parallax for decorative geometry, mountain hero & ridge horizon bridge
-    let heroPx = null;
-    let heroExit = null;
+    // 5. Smoothstep scroll crossfade (Hero slowly becomes faint -> About displays from dim to bright)
+    let heroFade = 0;
+    let aboutFade = 1;
+    let aboutTop = 0;
     let aboutProgress = null;
     if (!prefersReducedMotion) {
-      if (scrollY <= vh * 1.2) {
-        if (bgMountainImg) heroPx = Math.min(36, scrollY * 0.08);
-        if (heroTransition) heroExit = Math.max(0, Math.min(1, scrollY / (vh * 0.65)));
+      const rawHero = Math.max(0, Math.min(1, scrollY / Math.max(1, vh * 0.72)));
+      heroFade = rawHero * rawHero * (3 - 2 * rawHero);
+      if (aboutEl) {
+        aboutTop = aboutEl.getBoundingClientRect().top;
+        const rawAbout = Math.max(0, Math.min(1, (vh * 0.96 - aboutTop) / Math.max(1, vh * 0.74)));
+        aboutFade = rawAbout * rawAbout * (3 - 2 * rawAbout);
       }
       if (aboutStage) {
         const stageRect = aboutStage.getBoundingClientRect();
@@ -180,15 +184,13 @@
     }
 
     // Write styles in batch after all reads
+    rootEl.style.setProperty('--hero-fade', heroFade.toFixed(3));
+    rootEl.style.setProperty('--about-fade', aboutFade.toFixed(3));
+    if (heroSection) {
+      heroSection.classList.toggle('is-past', !prefersReducedMotion && aboutFade >= 0.995 && aboutTop <= 10);
+    }
     if (railProgress !== null && timelineRailFill) {
       timelineRailFill.style.transform = `scaleY(${railProgress.toFixed(3)})`;
-    }
-    if (heroPx !== null && bgMountainImg) {
-      bgMountainImg.style.setProperty('--hero-px-y', `${heroPx.toFixed(1)}px`);
-    }
-    if (heroExit !== null && heroTransition) {
-      heroTransition.style.setProperty('--hero-exit', heroExit.toFixed(3));
-      heroTransition.style.setProperty('--crest-progress', (0.34 + heroExit * 0.66).toFixed(3));
     }
     if (aboutProgress !== null) {
       if (geoOffset) geoOffset.style.setProperty('--px-y', `${(aboutProgress * 16).toFixed(1)}px`);

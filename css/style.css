@@ -206,6 +206,7 @@ body.intro-active {
   z-index: 0;
   background: #03060f;
   overflow: hidden;
+  opacity: calc(1 - var(--hero-fade, 0) * 0.92);
 }
 
 .bg-mountain-image {
@@ -219,7 +220,6 @@ body.intro-active {
   background-repeat: no-repeat;
   opacity: 0.92;
   transform: scale(1.02);
-  translate: 0 var(--hero-px-y, 0px);
   transition: opacity 2.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   z-index: 0;
 }
@@ -313,7 +313,7 @@ body.intro-active:not(.dawn-revealed) .bg-mountain-image {
 }
 
 .nav-header.scrolled.on-light::before {
-  background: rgba(245, 241, 233, 0.92);
+  background: rgba(245, 241, 233, 0.96);
   border-bottom-color: var(--editorial-border);
 }
 
@@ -364,6 +364,7 @@ body.intro-active:not(.dawn-revealed) .bg-mountain-image {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  transition: color 0.3s ease;
 }
 
 .nav-brand .accent {
@@ -500,7 +501,9 @@ body.intro-active:not(.dawn-revealed) .bg-mountain-image {
    HERO SECTION
 ============================================================ */
 .hero-section {
-  position: relative;
+  position: sticky;
+  top: 0;
+  height: 100vh;
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -509,22 +512,38 @@ body.intro-active:not(.dawn-revealed) .bg-mountain-image {
   z-index: 20;
 }
 
+.hero-section.is-past {
+  visibility: hidden;
+  pointer-events: none;
+}
+
 .hero-section::after {
   content: '';
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: clamp(150px, 20vw, 240px);
-  background: linear-gradient(180deg, transparent 0%, rgba(10, 14, 24, 0.45) 55%, rgba(13, 18, 30, 0.78) 100%);
+  height: clamp(120px, 16vw, 190px);
+  background: linear-gradient(180deg, transparent 0%, rgba(5, 5, 5, 0.32) 60%, rgba(5, 5, 5, 0.72) 100%);
+  opacity: calc(1 - var(--hero-fade, 0) * 0.85);
   pointer-events: none;
   z-index: 34;
+}
+
+/* Soft Warm Atmospheric Veil Bridging Dark Dusk Into Warm Ivory */
+.hero-light-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 36;
+  pointer-events: none;
+  background: var(--editorial-ivory);
+  opacity: calc(var(--hero-fade, 0) * var(--hero-fade, 0));
 }
 
 .hero-scroll-cue {
   position: absolute;
   left: 50%;
-  bottom: clamp(5.75rem, 11vw, 8.5rem);
+  bottom: 2.25rem;
   transform: translateX(-50%);
   z-index: 42;
   display: inline-flex;
@@ -540,61 +559,6 @@ body.intro-active:not(.dawn-revealed) .bg-mountain-image {
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.5s var(--ease-editorial), color 0.25s ease, transform 0.35s var(--ease-editorial);
-}
-
-/* Sculptural Multi-Layer Mountain-Horizon Bridge (Hero -> About Ivory) */
-.hero-about-transition {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: clamp(92px, 12.5vw, 172px);
-  z-index: 38;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.transition-dawn-bloom {
-  position: absolute;
-  inset: -40% 0 0 0;
-  background:
-    radial-gradient(ellipse 58% 72% at 54% 96%, rgba(21, 94, 239, 0.28) 0%, rgba(52, 211, 153, 0.11) 42%, transparent 74%),
-    radial-gradient(ellipse 40% 55% at 72% 90%, rgba(251, 191, 36, 0.12) 0%, transparent 68%);
-  opacity: calc(0.65 + var(--hero-exit, 0) * 0.35);
-  transition: opacity 0.25s ease;
-}
-
-.transition-ridge-svg {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.ridge-layer-back {
-  fill: rgba(14, 20, 34, 0.62);
-  transform: translate3d(0, calc(var(--hero-exit, 0) * 16px), 0);
-}
-
-.ridge-layer-mid {
-  fill: rgba(22, 29, 46, 0.86);
-  transform: translate3d(0, calc(var(--hero-exit, 0) * 8px), 0);
-}
-
-.ridge-layer-ivory {
-  fill: var(--editorial-ivory);
-}
-
-.ridge-crest-stroke {
-  fill: none;
-  stroke: url(#horizonStrokeGrad);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-  stroke-dasharray: 1;
-  stroke-dashoffset: calc(1 - var(--crest-progress, 0.34));
-  filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.55));
-  transition: stroke-dashoffset 0.18s linear;
 }
 
 body:not(.intro-active) .hero-scroll-cue {
@@ -641,6 +605,8 @@ body:not(.intro-active) .hero-scroll-cue.is-hidden {
   height: 100%;
   z-index: 30;
   pointer-events: none;
+  opacity: calc(1 - var(--hero-fade, 0) * 0.96);
+  transform: scale(calc(1 - var(--hero-fade, 0) * 0.03));
 }
 
 /* Intro Portrait Photo Layer (Aligned behind assembled white particles) */
@@ -711,6 +677,8 @@ body:not(.intro-active) .hero-scroll-cue.is-hidden {
   padding-left: clamp(2rem, 5.5vw, 5rem);
   padding-right: 2rem;
   margin: 0;
+  opacity: calc(1 - var(--hero-fade, 0) * 0.96);
+  transform: scale(calc(1 - var(--hero-fade, 0) * 0.035));
 }
 
 .hero-grid {
@@ -902,11 +870,25 @@ section {
 #about.about-editorial {
   position: relative;
   z-index: 25;
-  background-color: var(--editorial-ivory);
+  background: linear-gradient(
+    180deg,
+    rgba(245, 241, 233, 0) 0%,
+    rgba(245, 241, 233, 0.78) 10%,
+    var(--editorial-ivory) 18%
+  );
   color: var(--editorial-charcoal);
-  padding: clamp(3.75rem, 6vw, 5.75rem) 0 clamp(5rem, 7vw, 7rem);
+  padding: clamp(5.25rem, 7.5vw, 7.25rem) 0 clamp(5rem, 7vw, 7rem);
   overflow: hidden;
   border-top: none;
+  opacity: var(--about-fade, 0);
+}
+
+.about-container {
+  position: relative;
+  z-index: 2;
+  opacity: var(--about-fade, 0);
+  filter: brightness(calc(0.72 + var(--about-fade, 0) * 0.28));
+  transform: translate3d(0, calc((1 - var(--about-fade, 0)) * 28px), 0);
 }
 
 .about-theme-bridge {
@@ -914,8 +896,8 @@ section {
   top: 0;
   left: 0;
   right: 0;
-  height: 95px;
-  background: radial-gradient(ellipse 65% 100% at 54% 0%, rgba(21, 94, 239, 0.055) 0%, rgba(52, 211, 153, 0.02) 45%, transparent 80%);
+  height: 165px;
+  background: radial-gradient(ellipse 80% 100% at 50% 0%, rgba(21, 94, 239, 0.045) 0%, rgba(52, 211, 153, 0.015) 45%, transparent 100%);
   pointer-events: none;
 }
 
@@ -3624,16 +3606,24 @@ a.contact-social-card:hover .social-arrow {
     clip-path: none !important;
   }
 
-  .bg-mountain-image {
-    translate: none !important;
+  .hero-section {
+    position: relative;
+    visibility: visible !important;
   }
 
-  .ridge-layer-back,
-  .ridge-layer-mid {
+  .bg-atmosphere,
+  .hero-container,
+  #hero-canvas,
+  #about.about-editorial,
+  .about-container,
+  .hero-light-veil {
+    opacity: 1 !important;
     transform: none !important;
+    filter: none !important;
   }
 
-  .ridge-crest-stroke {
-    stroke-dashoffset: 0 !important;
+  .hero-light-veil,
+  #about.about-editorial::before {
+    display: none;
   }
 }
